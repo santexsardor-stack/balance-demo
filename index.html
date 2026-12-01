@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BALANCE — Oldi-berdi daftari</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>BALANCE</h1>
+    <button type="button" id="menu-toggle" aria-controls="main-nav" aria-expanded="false" hidden>
+      <span aria-hidden="true">☰</span> Menyu
+    </button>
+    <nav id="main-nav" aria-label="Asosiy bo‘limlar">
+      <ul>
+        <li><a href="#hero">Uy egasi (mijoz)</a></li>
+        <li><a href="#usta">USTA</a></li>
+        <li><a href="#obyekt">OBYEKT</a></li>
+        <li><a href="#akt-sverka">AKT SVERKA</a></li>
+      </ul>
+    </nav>
+    <p>HTML namuna: ma’lumotlar saqlanmaydi, hisobotlar chiqarilmaydi.</p>
+  </header>
+
+  <main>
+    <section id="hero" aria-labelledby="hero-title" tabindex="-1">
+      <h2 id="hero-title">Uy egasi (mijoz)</h2>
+      <h3>Yangi mijoz qo‘shish</h3>
+      <form id="customer-form">
+        <p><label for="customer-name">Ismi</label> <input id="customer-name" name="name" autocomplete="section-customer name" required></p>
+        <p><label for="customer-phone">Telefon raqami</label> <input type="tel" id="customer-phone" name="phone" autocomplete="section-customer tel"></p>
+        <button type="submit" disabled>Mijoz qo‘shish</button>
+      </form>
+      <div class="table-scroll" role="region" aria-labelledby="customer-list-title" tabindex="0"><table>
+        <caption id="customer-list-title">Mijozlar ro‘yxati</caption>
+        <thead><tr><th scope="col">Ismi</th><th scope="col">Telefon raqami</th><th scope="col">Valyuta</th><th scope="col">Kelishilgan summa</th><th scope="col">Olingan pul</th><th scope="col">Qolgan qarz</th></tr></thead>
+        <tbody id="customer-list"><tr><td colspan="6">Hozircha mijozlar yo‘q.</td></tr></tbody>
+      </table></div>
+      <div class="table-scroll" role="region" aria-labelledby="customer-history-title" tabindex="0"><table>
+        <caption id="customer-history-title">Mijozning oldi-berdi tarixi</caption>
+        <thead><tr><th scope="col">Sana</th><th scope="col">Operatsiya</th><th scope="col">Summa</th><th scope="col">Valyuta</th><th scope="col">Izoh</th></tr></thead>
+        <tbody id="customer-history"><tr><td colspan="5">Hozircha operatsiyalar yo‘q.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section id="usta" aria-labelledby="usta-title" tabindex="-1">
+      <h2 id="usta-title">USTA</h2>
+      <h3>Yangi usta qo‘shish</h3>
+      <form id="worker-form">
+        <p><label for="worker-name">Ismi</label> <input id="worker-name" name="name" autocomplete="section-worker name" required></p>
+        <p><label for="worker-phone">Telefon raqami</label> <input type="tel" id="worker-phone" name="phone" autocomplete="section-worker tel"></p>
+        <button type="submit" disabled>Usta qo‘shish</button>
+      </form>
+      <div class="table-scroll" role="region" aria-labelledby="worker-list-title" tabindex="0"><table>
+        <caption id="worker-list-title">Ustalar ro‘yxati</caption>
+        <thead><tr><th scope="col">Ismi</th><th scope="col">Telefon raqami</th><th scope="col">Valyuta</th><th scope="col">Bajarilgan ish qiymati</th><th scope="col">Berilgan pul</th><th scope="col">Qolgan ish haqi</th></tr></thead>
+        <tbody id="worker-list"><tr><td colspan="6">Hozircha ustalar yo‘q.</td></tr></tbody>
+      </table></div>
+      <div class="table-scroll" role="region" aria-labelledby="worker-history-title" tabindex="0"><table>
+        <caption id="worker-history-title">Ustaning oldi-berdi tarixi</caption>
+        <thead><tr><th scope="col">Sana</th><th scope="col">Operatsiya</th><th scope="col">Summa</th><th scope="col">Valyuta</th><th scope="col">Izoh</th></tr></thead>
+        <tbody id="worker-history"><tr><td colspan="5">Hozircha operatsiyalar yo‘q.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section id="obyekt" aria-labelledby="obyekt-title" tabindex="-1">
+      <h2 id="obyekt-title">OBYEKT</h2>
+      <h3>Yangi obyekt qo‘shish</h3>
+      <form id="project-form">
+        <p><label for="project-name">Obyekt nomi</label> <input id="project-name" name="name" required></p>
+        <p><label for="project-address">Manzili</label> <input id="project-address" name="address" required></p>
+        <p><label for="project-customer">Biriktirilgan mijoz</label> <select id="project-customer" name="customerId" required><option value="">Mijozni tanlang</option></select></p>
+        <p><label for="project-workers">Obyektda ishlayotgan ustalar</label><br><select id="project-workers" name="workerIds" multiple size="3"><option disabled>Hozircha ustalar yo‘q</option></select></p>
+        <p><label for="project-agreed">Kelishilgan summa</label> <input id="project-agreed" name="agreedAmount" type="text" inputmode="decimal" required></p>
+        <p><label for="project-currency">Valyuta</label> <select id="project-currency" name="currency" required><option value="UZS">So‘m</option><option value="USD">Dollar</option></select></p>
+        <button type="submit" disabled>Obyekt qo‘shish</button>
+      </form>
+      <div class="table-scroll" role="region" aria-labelledby="project-list-title" tabindex="0"><table>
+        <caption id="project-list-title">Obyektlar ro‘yxati</caption>
+        <thead><tr><th scope="col">Nomi</th><th scope="col">Manzili</th><th scope="col">Mijoz</th><th scope="col">Ustalar</th><th scope="col">Valyuta</th><th scope="col">Kelishilgan summa</th><th scope="col">Olingan pullar</th><th scope="col">Qilingan xarajatlar</th><th scope="col">Umumiy balans</th></tr></thead>
+        <tbody id="project-list"><tr><td colspan="9">Hozircha obyektlar yo‘q.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section id="akt-sverka" aria-labelledby="akt-title" tabindex="-1">
+      <h2 id="akt-title">AKT SVERKA — O‘zaro hisob-kitob dalolatnomasi</h2>
+      <form id="reconciliation-form">
+        <fieldset>
+          <legend>Dalolatnoma uchun tanlov</legend>
+          <p><label for="party-type">Hisob turi</label> <select id="party-type" name="partyType" required><option value="">Turni tanlang</option><option value="customer">Mijoz</option><option value="worker">Usta</option></select></p>
+          <p><label for="party-id">Mijoz yoki usta</label> <select id="party-id" name="partyId" required><option value="">Insonni tanlang</option></select></p>
+          <p><label for="reconciliation-project">Obyekt</label> <select id="reconciliation-project" name="projectId" required><option value="">Obyektni tanlang</option></select></p>
+          <p><label for="date-from">Boshlanish sanasi</label> <input type="date" id="date-from" name="dateFrom" required></p>
+          <p><label for="date-to">Tugash sanasi</label> <input type="date" id="date-to" name="dateTo" required></p>
+          <p><label for="reconciliation-currency">Valyuta</label> <select id="reconciliation-currency" name="currency" required><option value="UZS">So‘m</option><option value="USD">Dollar</option></select></p>
+          <button type="submit" disabled>Dalolatnomani ko‘rsatish</button>
+        </fieldset>
+      </form>
+      <article aria-labelledby="report-title">
+        <h3 id="report-title">Hisob-kitob natijasi</h3>
+        <dl><dt>Boshlang‘ich qarz qoldig‘i</dt><dd id="opening-balance">—</dd></dl>
+        <div class="table-scroll" role="region" aria-labelledby="operations-title" tabindex="0"><table>
+          <caption id="operations-title">Oldi-berdi operatsiyalari</caption>
+          <thead><tr><th scope="col">Sana</th><th scope="col">Operatsiya</th><th scope="col">Berilgan pul</th><th scope="col">Olingan pul</th><th scope="col">Qoldiq</th><th scope="col">Izoh</th></tr></thead>
+          <tbody id="reconciliation-history"><tr><td colspan="6">Hozircha operatsiyalar yo‘q.</td></tr></tbody>
+        </table></div>
+        <dl>
+          <dt>Jami berilgan pul</dt><dd id="total-paid">—</dd>
+          <dt>Jami olingan pul</dt><dd id="total-received">—</dd>
+          <dt>Yakuniy qarzdorlik yoki haqdorlik</dt><dd id="closing-balance">—</dd>
+        </dl>
+        <button type="button" disabled>PDF</button>
+        <button type="button" disabled>Excel</button>
+        <button type="button" disabled>Chop etish</button>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
